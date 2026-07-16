@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Cutieee ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(135deg, #fff1f2, #ffccd5);
+            font-family: 'Poppins', sans-serif;
+            height: 100vh; display: flex; justify-content: center; align-items: center;
+        }
+
+        .card {
+            background: white; padding: 40px; border-radius: 40px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            width: 90%; max-width: 400px; text-align: center;
+            position: relative; overflow: hidden; /* Button ko bahar nahi jane dega */
+            min-height: 400px;
+        }
+
+        h1 { font-family: 'Pacifico', cursive; color: #881337; margin-bottom: 20px; }
+        .gif { width: 200px; height: 200px; margin-bottom: 20px; border-radius: 20px; }
+
+        .btn-group { 
+            display: flex; justify-content: center; gap: 20px; 
+            align-items: center; height: 80px; 
+        }
+
+        button {
+            padding: 12px 30px; border-radius: 50px; border: none;
+            font-size: 1.1rem; font-weight: 600; cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        #yesBtn { background: #ff4d6d; color: white; }
+        
+        #noBtn { 
+            background: #cbd5e1; color: #475569;
+            /* Yahan koi position mat dena, ye flexbox se handle hoga */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="card">
+        <h1 id="title">Hii Cutieeee... ❤️</h1>
+        <img src="1.gif" class="gif" id="gif">
+        <div class="btn-group" id="btnGroup">
+            <button id="yesBtn" onclick="next()">Ek baat puchu? 😊</button>
+        </div>
+    </div>
+
+    <script>
+        function next() {
+            document.getElementById('title').innerText = "Sach-sach batana... Kya main aapko pasand hu? ❤️";
+            document.getElementById('gif').src = "chibicat-chibicatt.gif";
+            
+            document.getElementById('btnGroup').innerHTML = `
+                <button id="yesBtn" onclick="finish()">Haan</button>
+                <button id="noBtn" onmouseover="move()" ontouchstart="move()">Nahi</button>
+            `;
+        }
+
+        function move() {
+            const btn = document.getElementById('noBtn');
+            const card = document.getElementById('card');
+            
+            // Absolute karke position set karo
+            btn.style.position = 'absolute';
+            
+            // Card ki limit
+            const maxX = card.clientWidth - btn.offsetWidth - 20;
+            const maxY = card.clientHeight - btn.offsetHeight - 20;
+            
+            // Random position generate karo
+            const randomX = Math.random() * (maxX - 20) + 20;
+            const randomY = Math.random() * (maxY - 100) + 100; // +100 taaki Yes button se door rahe
+            
+            btn.style.left = randomX + 'px';
+            btn.style.top = randomY + 'px';
+        }
+
+        function finish() {
+            document.getElementById('card').innerHTML = `
+                <h1>Aww, I knew you couldn't resist my charm! 😎✨</h1>
+                <img src="d8b43bc139c5acfa30ed03547a779e11 (1).gif" class="gif">
+            `;
+        }
+    </script>
+</body>
+</html>
